@@ -1,0 +1,25 @@
+name: Validate FinOps framework
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[test]'
+      - run: python -m pytest -q
+      - run: python -m finops --billing examples/billing.csv --scenarios examples/scenarios.json --output reports/demo.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-report-${{ matrix.python }}
+          path: reports/demo.json
