@@ -1,0 +1,34 @@
+{
+  "currency": "GBP",
+  "resources": [
+    {
+      "name": "small",
+      "monthly_cost": 40,
+      "cpu": 2,
+      "memory_gib": 4
+    },
+    {
+      "name": "large",
+      "monthly_cost": 70,
+      "cpu": 4,
+      "memory_gib": 8
+    }
+  ],
+  "scenarios": {
+    "baseline": {
+      "cpu": 8,
+      "memory_gib": 16,
+      "budget": 200
+    },
+    "peak": {
+      "cpu": 16,
+      "memory_gib": 32,
+      "budget": 300
+    },
+    "constrained": {
+      "cpu": 16,
+      "memory_gib": 32,
+      "budget": 200
+    }
+  }
+}
