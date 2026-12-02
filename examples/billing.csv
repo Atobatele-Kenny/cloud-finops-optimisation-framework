@@ -1,0 +1,7 @@
+date,provider,currency,cost
+2026-01-01,aws,GBP,100
+2026-01-01,azure,GBP,80
+2026-02-01,aws,GBP,110
+2026-02-01,azure,GBP,90
+2026-03-01,aws,GBP,120
+2026-03-01,azure,GBP,100
